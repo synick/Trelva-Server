@@ -26,7 +26,7 @@ def client(tmp_path_factory):
 
 def test_health(client):
     body = client.get("/api/health").json()
-    assert body == {"ok": True, "service": "campvan-dash", "online": True,
+    assert body == {"ok": True, "service": "trelva-server", "online": True,
                     "mode": "replay", "version": "dev"}
 
 

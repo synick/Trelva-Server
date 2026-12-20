@@ -2,7 +2,7 @@
 Announce the dashboard on the local network over Bonjour / mDNS, so apps
 on the network can find it without typing an address.
 
-Service type _campvan._tcp, on the HTTP port, with TXT records for the
+Service type _trelva._tcp, named "Trelva on <host>", on the HTTP port, with TXT records for the
 version and the API path. Needs host networking (as docker-compose.yml
 already uses): multicast doesn't cross Docker's bridge. Where mDNS can't
 work (some WSL2 setups), an app can fall back to probing /api/health across
@@ -17,7 +17,7 @@ import socket
 
 log = logging.getLogger(__name__)
 
-SERVICE_TYPE = "_campvan._tcp.local."
+SERVICE_TYPE = "_trelva._tcp.local."
 
 
 def lan_ipv4_addresses() -> list[str]:
@@ -38,15 +38,15 @@ def lan_ipv4_addresses() -> list[str]:
 def build_service_info(port: int, version: str, addresses: list[str], hostname: str | None = None):
     from zeroconf import ServiceInfo
 
-    host = (hostname or socket.gethostname()).split(".")[0] or "campvan"
+    host = (hostname or socket.gethostname()).split(".")[0] or "controller"
     return ServiceInfo(
         SERVICE_TYPE,
-        f"campvan-dash on {host}.{SERVICE_TYPE}",
+        f"Trelva on {host}.{SERVICE_TYPE}",
         port=port,
         properties={"version": version, "path": "/", "api": "/api"},
         # Its own host record: reusing the machine's name can clash with the
         # OS's mDNS responder (macOS renames itself on a conflict).
-        server=f"campvan-dash-{host}.local.",
+        server=f"trelva-{host}.local.",
         parsed_addresses=addresses,
     )
 

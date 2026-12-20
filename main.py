@@ -247,7 +247,7 @@ async def index():
 @app.get("/api/health")
 async def api_health():
     # "service" lets apps recognise this server when they scan.
-    return {"ok": True, "service": "campvan-dash", "online": pico.online, "mode": "replay" if pico.replay_file else "live",
+    return {"ok": True, "service": "trelva-server", "online": pico.online, "mode": "replay" if pico.replay_file else "live",
             "version": APP_VERSION}
 
 

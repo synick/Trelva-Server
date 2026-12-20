@@ -401,7 +401,7 @@ keeps out of the repository.
 | `WS_PUSH_INTERVAL` | 1.0 | Seconds between screen updates |
 | `PORT` | 8080 | |
 | `UMR_IP`, `UMR_PASSWORD` | | Internet feed switching on the UMR (see below); mock without a password |
-| `MDNS_ADVERTISE` | true | Announce `_campvan._tcp` over Bonjour so apps on the network find the server |
+| `MDNS_ADVERTISE` | true | Announce `_trelva._tcp` ("Trelva on <host>") over Bonjour so apps on the network find the server |
 | `BMS_RATED_AH` | empty | The Bluetooth battery's rated capacity, to show its health (full capacity ÷ rating) |
 | `BMS_PUSH_FROM` | `127.0.0.1,::1` | Addresses allowed to send battery readings (the Bluetooth bridge) |
 | `PICO_DROPOUT_S` | 5 | Seconds without broadcasts that count as a Pico dropout (see below) |

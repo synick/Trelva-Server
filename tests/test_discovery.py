@@ -7,9 +7,9 @@ from backend.discovery import SERVICE_TYPE, Advertiser, build_service_info
 
 def test_service_info():
     info = build_service_info(8080, "1.2.3", ["192.168.1.50"], hostname="vanpi.local")
-    assert info.type == SERVICE_TYPE == "_campvan._tcp.local."
-    assert info.name == "campvan-dash on vanpi._campvan._tcp.local."
-    assert info.server == "campvan-dash-vanpi.local."
+    assert info.type == SERVICE_TYPE == "_trelva._tcp.local."
+    assert info.name == "Trelva on vanpi._trelva._tcp.local."
+    assert info.server == "trelva-vanpi.local."
     assert info.port == 8080
     assert info.parsed_addresses() == ["192.168.1.50"]
     assert info.properties[b"version"] == b"1.2.3"
