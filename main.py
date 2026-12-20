@@ -55,7 +55,7 @@ from backend.discovery import Advertiser
 from backend.dropouts import DropoutMonitor
 from backend.bms import BmsStore, slug
 from backend.history import History
-from backend.metrics import flatten, manifest
+from backend.metrics import cloud_values, flatten, manifest
 from backend.settings import CHECK_SCREENS, Settings, valid_pico_ip
 from backend.simarine import PicoClient
 from backend.uplink import PairError, Uplink, alarms_state, network_state
@@ -101,8 +101,8 @@ CLOUD_URL = os.getenv("CLOUD_URL", "")
 
 
 def _cloud_metrics() -> dict[str, float]:
-    """What goes to the cloud: every numeric reading of the latest tick."""
-    return {k: v["value"] for k, v in flatten(_latest).items()} if _latest else {}
+    """What goes to the cloud: every reading the app shows, from the latest tick."""
+    return cloud_values(_latest) if _latest else {}
 
 
 def _cloud_manifest() -> list[dict[str, Any]]:

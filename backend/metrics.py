@@ -26,6 +26,39 @@ BMS_FIELDS: dict[str, tuple[str, str]] = {
 }
 
 
+# Values the app shows that aren't kept in history or used by alarms: they go
+# only to the Cloud Hub, so the app shows the same cards away from the van.
+LIVE_FIELDS: dict[str, dict[str, tuple[str, str]]] = {
+    "batteries": {"capacity_ah": ("Capacity", "Ah"), "power_w": ("Power", "W"),
+                  "time_remaining_s": ("Time left", "s")},
+    "tanks": {"capacity_l": ("Capacity", "L")},
+    "currents": {"power_w": ("Power", "W")},
+}
+BMS_LIVE_FIELDS: dict[str, tuple[str, str]] = {
+    "remaining_ah": ("remaining (BMS)", "Ah"), "power_w": ("power (BMS)", "W"),
+    "cycles": ("cycles", ""), "rated_ah": ("rated capacity", "Ah"),
+}
+
+
+def cloud_values(snapshot: dict[str, Any]) -> dict[str, float]:
+    """What goes to the Cloud Hub: the history readings plus the live-only ones."""
+    out = {k: v["value"] for k, v in flatten(snapshot).items()}
+    for group, fields in LIVE_FIELDS.items():
+        for dev in snapshot.get(group, []):
+            for fname in fields:
+                val = dev.get(fname)
+                if isinstance(val, (int, float)) and not isinstance(val, bool):
+                    out[f"{dev['key']}.{fname}"] = float(val)
+    for b in snapshot.get("bms", []):
+        if not b.get("online"):
+            continue
+        for fname in BMS_LIVE_FIELDS:
+            val = b.get(fname)
+            if isinstance(val, (int, float)) and not isinstance(val, bool):
+                out[f"{b['key']}.{fname}"] = float(val)
+    return out
+
+
 def flatten(snapshot: dict[str, Any]) -> dict[str, dict[str, Any]]:
     """{metric_key: {"value", "label", "unit"}} for every numeric reading."""
     out: dict[str, dict[str, Any]] = {}
@@ -77,11 +110,12 @@ def manifest(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
     for group, fields in METRIC_FIELDS.items():
         for dev in snapshot.get(group, []):
             if isinstance(dev, dict) and dev.get("key"):
+                every = {**fields, **LIVE_FIELDS.get(group, {})}
                 out.append({"id": dev["key"], "type": GROUP_TYPES[group], "label": str(dev.get("name") or dev["key"]),
-                            "values": {f: {"unit": u, "label": l} for f, (l, u) in fields.items()}})
+                            "values": {f: {"unit": u, "label": l} for f, (l, u) in every.items()}})
     for b in snapshot.get("bms", []):
         if isinstance(b, dict) and b.get("key"):
-            vals = {f: {"unit": u, "label": l} for f, (l, u) in BMS_FIELDS.items()}
+            vals = {f: {"unit": u, "label": l} for f, (l, u) in {**BMS_FIELDS, **BMS_LIVE_FIELDS}.items()}
             vals["online"] = {"unit": "", "label": "Bluetooth online"}
             vals["problems"] = {"unit": "", "label": "BMS alarms active"}
             out.append({"id": b["key"], "type": "battery", "label": str(b.get("name") or b["key"]), "values": vals})
