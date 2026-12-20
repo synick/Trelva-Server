@@ -1,0 +1,1104 @@
+{
+"note": "1 Hz log of battery 'Main' (198 Ah LiFePO4) on 2026-12-17 while discharging, for decoding battery slots 3-4",
+"capacity_ah": 198.0,
+"rows": [
+{
+"t": 1797508614.5,
+"soc": 90.1,
+"rem_ah": 178.51,
+"current_a": -9.35,
+"voltage_v": 13.22,
+"slot3_hex": "7fffffff",
+"slot4": -55777
+},
+{
+"t": 1797508615.72,
+"soc": 90.1,
+"rem_ah": 178.51,
+"current_a": -9.07,
+"voltage_v": 13.216,
+"slot3_hex": "7fffffff",
+"slot4": -55776
+},
+{
+"t": 1797508616.95,
+"soc": 90.1,
+"rem_ah": 178.51,
+"current_a": -8.34,
+"voltage_v": 13.213,
+"slot3_hex": "7fffffff",
+"slot4": -55775
+},
+{
+"t": 1797508618.18,
+"soc": 90.1,
+"rem_ah": 178.5,
+"current_a": -8.9,
+"voltage_v": 13.212,
+"slot3_hex": "7fffffff",
+"slot4": -55773
+},
+{
+"t": 1797508619.41,
+"soc": 90.1,
+"rem_ah": 178.5,
+"current_a": -8.92,
+"voltage_v": 13.219,
+"slot3_hex": "7fffffff",
+"slot4": -55772
+},
+{
+"t": 1797508620.64,
+"soc": 90.1,
+"rem_ah": 178.5,
+"current_a": -8.77,
+"voltage_v": 13.226,
+"slot3_hex": "7fffffff",
+"slot4": -55765
+},
+{
+"t": 1797508621.87,
+"soc": 90.1,
+"rem_ah": 178.5,
+"current_a": -8.99,
+"voltage_v": 13.216,
+"slot3_hex": "7fffffff",
+"slot4": -55764
+},
+{
+"t": 1797508623.1,
+"soc": 90.1,
+"rem_ah": 178.49,
+"current_a": -8.54,
+"voltage_v": 13.21,
+"slot3_hex": "7fffffff",
+"slot4": -55763
+},
+{
+"t": 1797508624.32,
+"soc": 90.1,
+"rem_ah": 178.49,
+"current_a": -9.62,
+"voltage_v": 13.214,
+"slot3_hex": "7fffffff",
+"slot4": -55761
+},
+{
+"t": 1797508625.55,
+"soc": 90.1,
+"rem_ah": 178.48,
+"current_a": -8.7,
+"voltage_v": 13.222,
+"slot3_hex": "7fffffff",
+"slot4": -55760
+},
+{
+"t": 1797508626.79,
+"soc": 90.1,
+"rem_ah": 178.48,
+"current_a": -9.27,
+"voltage_v": 13.221,
+"slot3_hex": "7fffffff",
+"slot4": -55753
+},
+{
+"t": 1797508628.02,
+"soc": 90.1,
+"rem_ah": 178.48,
+"current_a": -8.5,
+"voltage_v": 13.22,
+"slot3_hex": "7fffffff",
+"slot4": -55752
+},
+{
+"t": 1797508629.25,
+"soc": 90.1,
+"rem_ah": 178.47,
+"current_a": -9.57,
+"voltage_v": 13.213,
+"slot3_hex": "7fffffff",
+"slot4": -55749
+},
+{
+"t": 1797508630.47,
+"soc": 90.1,
+"rem_ah": 178.47,
+"current_a": -8.64,
+"voltage_v": 13.217,
+"slot3_hex": "7fffffff",
+"slot4": -55749
+},
+{
+"t": 1797508631.7,
+"soc": 90.1,
+"rem_ah": 178.47,
+"current_a": -9.17,
+"voltage_v": 13.219,
+"slot3_hex": "7fffffff",
+"slot4": -55747
+},
+{
+"t": 1797508632.93,
+"soc": 90.1,
+"rem_ah": 178.47,
+"current_a": -8.72,
+"voltage_v": 13.216,
+"slot3_hex": "7fffffff",
+"slot4": -55740
+},
+{
+"t": 1797508634.16,
+"soc": 90.1,
+"rem_ah": 178.46,
+"current_a": -9.68,
+"voltage_v": 13.227,
+"slot3_hex": "7fffffff",
+"slot4": -55738
+},
+{
+"t": 1797508635.4,
+"soc": 90.1,
+"rem_ah": 178.46,
+"current_a": -8.37,
+"voltage_v": 13.223,
+"slot3_hex": "7fffffff",
+"slot4": -55737
+},
+{
+"t": 1797508636.63,
+"soc": 90.1,
+"rem_ah": 178.46,
+"current_a": -8.31,
+"voltage_v": 13.23,
+"slot3_hex": "7fffffff",
+"slot4": -55736
+},
+{
+"t": 1797508637.86,
+"soc": 90.1,
+"rem_ah": 178.46,
+"current_a": -8.57,
+"voltage_v": 13.224,
+"slot3_hex": "7fffffff",
+"slot4": -55735
+},
+{
+"t": 1797508639.07,
+"soc": 90.1,
+"rem_ah": 178.45,
+"current_a": -8.64,
+"voltage_v": 13.229,
+"slot3_hex": "7fffffff",
+"slot4": -55853
+},
+{
+"t": 1797508640.31,
+"soc": 90.1,
+"rem_ah": 178.45,
+"current_a": -8.73,
+"voltage_v": 13.223,
+"slot3_hex": "7fffffff",
+"slot4": -55851
+},
+{
+"t": 1797508641.53,
+"soc": 90.1,
+"rem_ah": 178.45,
+"current_a": -8.56,
+"voltage_v": 13.221,
+"slot3_hex": "7fffffff",
+"slot4": -55850
+},
+{
+"t": 1797508643.58,
+"soc": 90.1,
+"rem_ah": 178.44,
+"current_a": -8.69,
+"voltage_v": 13.225,
+"slot3_hex": "7fffffff",
+"slot4": -55849
+},
+{
+"t": 1797508644.81,
+"soc": 90.1,
+"rem_ah": 178.44,
+"current_a": -8.63,
+"voltage_v": 13.215,
+"slot3_hex": "7fffffff",
+"slot4": -55841
+},
+{
+"t": 1797508646.04,
+"soc": 90.1,
+"rem_ah": 178.44,
+"current_a": -8.6,
+"voltage_v": 13.219,
+"slot3_hex": "7fffffff",
+"slot4": -55840
+},
+{
+"t": 1797508647.27,
+"soc": 90.1,
+"rem_ah": 178.43,
+"current_a": -8.36,
+"voltage_v": 13.214,
+"slot3_hex": "7fffffff",
+"slot4": -55838
+},
+{
+"t": 1797508648.49,
+"soc": 90.1,
+"rem_ah": 178.43,
+"current_a": -8.62,
+"voltage_v": 13.223,
+"slot3_hex": "7fffffff",
+"slot4": -55837
+},
+{
+"t": 1797508649.72,
+"soc": 90.1,
+"rem_ah": 178.43,
+"current_a": -10.17,
+"voltage_v": 13.227,
+"slot3_hex": "7fffffff",
+"slot4": -55836
+},
+{
+"t": 1797508650.95,
+"soc": 90.1,
+"rem_ah": 178.42,
+"current_a": -8.48,
+"voltage_v": 13.217,
+"slot3_hex": "7fffffff",
+"slot4": -55828
+},
+{
+"t": 1797508652.18,
+"soc": 90.1,
+"rem_ah": 178.42,
+"current_a": -10.12,
+"voltage_v": 13.205,
+"slot3_hex": "7fffffff",
+"slot4": -55826
+},
+{
+"t": 1797508653.41,
+"soc": 90.1,
+"rem_ah": 178.42,
+"current_a": -9.21,
+"voltage_v": 13.21,
+"slot3_hex": "7fffffff",
+"slot4": -55825
+},
+{
+"t": 1797508654.64,
+"soc": 90.1,
+"rem_ah": 178.41,
+"current_a": -9.09,
+"voltage_v": 13.209,
+"slot3_hex": "7fffffff",
+"slot4": -55824
+},
+{
+"t": 1797508655.87,
+"soc": 90.1,
+"rem_ah": 178.41,
+"current_a": -9.0,
+"voltage_v": 13.207,
+"slot3_hex": "7fffffff",
+"slot4": -55824
+},
+{
+"t": 1797508657.09,
+"soc": 90.1,
+"rem_ah": 178.41,
+"current_a": -9.04,
+"voltage_v": 13.213,
+"slot3_hex": "7fffffff",
+"slot4": -55816
+},
+{
+"t": 1797508658.32,
+"soc": 90.1,
+"rem_ah": 178.4,
+"current_a": -9.09,
+"voltage_v": 13.21,
+"slot3_hex": "7fffffff",
+"slot4": -55814
+},
+{
+"t": 1797508659.55,
+"soc": 90.1,
+"rem_ah": 178.4,
+"current_a": -8.98,
+"voltage_v": 13.218,
+"slot3_hex": "7fffffff",
+"slot4": -55813
+},
+{
+"t": 1797508660.78,
+"soc": 90.1,
+"rem_ah": 178.4,
+"current_a": -9.03,
+"voltage_v": 13.216,
+"slot3_hex": "7fffffff",
+"slot4": -55812
+},
+{
+"t": 1797508662.01,
+"soc": 90.1,
+"rem_ah": 178.4,
+"current_a": -9.23,
+"voltage_v": 13.214,
+"slot3_hex": "7fffffff",
+"slot4": -55811
+},
+{
+"t": 1797508663.56,
+"soc": 90.1,
+"rem_ah": 178.39,
+"current_a": -9.68,
+"voltage_v": 13.216,
+"slot3_hex": "7fffffff",
+"slot4": -55803
+},
+{
+"t": 1797508664.77,
+"soc": 90.1,
+"rem_ah": 178.39,
+"current_a": -9.21,
+"voltage_v": 13.225,
+"slot3_hex": "7fffffff",
+"slot4": -55802
+},
+{
+"t": 1797508666.0,
+"soc": 90.1,
+"rem_ah": 178.39,
+"current_a": -8.59,
+"voltage_v": 13.21,
+"slot3_hex": "7fffffff",
+"slot4": -55801
+},
+{
+"t": 1797508667.24,
+"soc": 90.1,
+"rem_ah": 178.38,
+"current_a": -8.58,
+"voltage_v": 13.224,
+"slot3_hex": "7fffffff",
+"slot4": -55799
+},
+{
+"t": 1797508668.46,
+"soc": 90.1,
+"rem_ah": 178.38,
+"current_a": -8.54,
+"voltage_v": 13.219,
+"slot3_hex": "7fffffff",
+"slot4": -55792
+},
+{
+"t": 1797508669.69,
+"soc": 90.1,
+"rem_ah": 178.38,
+"current_a": -8.71,
+"voltage_v": 13.218,
+"slot3_hex": "7fffffff",
+"slot4": -55791
+},
+{
+"t": 1797508670.92,
+"soc": 90.1,
+"rem_ah": 178.37,
+"current_a": -8.63,
+"voltage_v": 13.221,
+"slot3_hex": "7fffffff",
+"slot4": -55790
+},
+{
+"t": 1797508672.15,
+"soc": 90.1,
+"rem_ah": 178.37,
+"current_a": -8.66,
+"voltage_v": 13.21,
+"slot3_hex": "7fffffff",
+"slot4": -55788
+},
+{
+"t": 1797508673.38,
+"soc": 90.1,
+"rem_ah": 178.37,
+"current_a": -9.27,
+"voltage_v": 13.217,
+"slot3_hex": "7fffffff",
+"slot4": -55787
+},
+{
+"t": 1797508674.61,
+"soc": 90.1,
+"rem_ah": 178.37,
+"current_a": -8.98,
+"voltage_v": 13.217,
+"slot3_hex": "7fffffff",
+"slot4": -55787
+},
+{
+"t": 1797508675.84,
+"soc": 90.0,
+"rem_ah": 178.36,
+"current_a": -9.29,
+"voltage_v": 13.213,
+"slot3_hex": "7fffffff",
+"slot4": -55904
+},
+{
+"t": 1797508677.07,
+"soc": 90.0,
+"rem_ah": 178.36,
+"current_a": -9.35,
+"voltage_v": 13.211,
+"slot3_hex": "7fffffff",
+"slot4": -55903
+},
+{
+"t": 1797508678.3,
+"soc": 90.0,
+"rem_ah": 178.35,
+"current_a": -9.69,
+"voltage_v": 13.206,
+"slot3_hex": "7fffffff",
+"slot4": -55901
+},
+{
+"t": 1797508679.52,
+"soc": 90.0,
+"rem_ah": 178.35,
+"current_a": -9.05,
+"voltage_v": 13.209,
+"slot3_hex": "7fffffff",
+"slot4": -55899
+},
+{
+"t": 1797508680.75,
+"soc": 90.0,
+"rem_ah": 178.35,
+"current_a": -8.45,
+"voltage_v": 13.216,
+"slot3_hex": "7fffffff",
+"slot4": -55886
+},
+{
+"t": 1797508681.98,
+"soc": 90.0,
+"rem_ah": 178.35,
+"current_a": -8.91,
+"voltage_v": 13.222,
+"slot3_hex": "7fffffff",
+"slot4": -55885
+},
+{
+"t": 1797508683.22,
+"soc": 90.0,
+"rem_ah": 178.34,
+"current_a": -8.58,
+"voltage_v": 13.216,
+"slot3_hex": "7fffffff",
+"slot4": -55883
+},
+{
+"t": 1797508684.44,
+"soc": 90.0,
+"rem_ah": 178.34,
+"current_a": -9.74,
+"voltage_v": 13.218,
+"slot3_hex": "7fffffff",
+"slot4": -55882
+},
+{
+"t": 1797508685.67,
+"soc": 90.0,
+"rem_ah": 178.34,
+"current_a": -9.59,
+"voltage_v": 13.214,
+"slot3_hex": "7fffffff",
+"slot4": -55881
+},
+{
+"t": 1797508686.9,
+"soc": 90.0,
+"rem_ah": 178.33,
+"current_a": -9.23,
+"voltage_v": 13.212,
+"slot3_hex": "7fffffff",
+"slot4": -55868
+},
+{
+"t": 1797508688.12,
+"soc": 90.0,
+"rem_ah": 178.33,
+"current_a": -9.21,
+"voltage_v": 13.209,
+"slot3_hex": "7fffffff",
+"slot4": -55866
+},
+{
+"t": 1797508689.36,
+"soc": 90.0,
+"rem_ah": 178.33,
+"current_a": -8.34,
+"voltage_v": 13.219,
+"slot3_hex": "7fffffff",
+"slot4": -55864
+},
+{
+"t": 1797508690.58,
+"soc": 90.0,
+"rem_ah": 178.32,
+"current_a": -8.39,
+"voltage_v": 13.22,
+"slot3_hex": "7fffffff",
+"slot4": -55864
+},
+{
+"t": 1797508691.81,
+"soc": 90.0,
+"rem_ah": 178.32,
+"current_a": -9.1,
+"voltage_v": 13.218,
+"slot3_hex": "7fffffff",
+"slot4": -55862
+},
+{
+"t": 1797508693.04,
+"soc": 90.0,
+"rem_ah": 178.32,
+"current_a": -8.31,
+"voltage_v": 13.217,
+"slot3_hex": "7fffffff",
+"slot4": -55849
+},
+{
+"t": 1797508694.28,
+"soc": 90.0,
+"rem_ah": 178.31,
+"current_a": -8.72,
+"voltage_v": 13.218,
+"slot3_hex": "7fffffff",
+"slot4": -55847
+},
+{
+"t": 1797508695.5,
+"soc": 90.0,
+"rem_ah": 178.31,
+"current_a": -8.34,
+"voltage_v": 13.218,
+"slot3_hex": "7fffffff",
+"slot4": -55846
+},
+{
+"t": 1797508696.73,
+"soc": 90.0,
+"rem_ah": 178.31,
+"current_a": -8.37,
+"voltage_v": 13.219,
+"slot3_hex": "7fffffff",
+"slot4": -55845
+},
+{
+"t": 1797508697.96,
+"soc": 90.0,
+"rem_ah": 178.31,
+"current_a": -9.21,
+"voltage_v": 13.22,
+"slot3_hex": "7fffffff",
+"slot4": -55844
+},
+{
+"t": 1797508699.18,
+"soc": 90.0,
+"rem_ah": 178.3,
+"current_a": -8.26,
+"voltage_v": 13.218,
+"slot3_hex": "7fffffff",
+"slot4": -55961
+},
+{
+"t": 1797508700.41,
+"soc": 90.0,
+"rem_ah": 178.3,
+"current_a": -9.74,
+"voltage_v": 13.225,
+"slot3_hex": "7fffffff",
+"slot4": -55960
+},
+{
+"t": 1797508701.64,
+"soc": 90.0,
+"rem_ah": 178.3,
+"current_a": -8.6,
+"voltage_v": 13.225,
+"slot3_hex": "7fffffff",
+"slot4": -55959
+},
+{
+"t": 1797508702.87,
+"soc": 90.0,
+"rem_ah": 178.3,
+"current_a": -8.04,
+"voltage_v": 13.225,
+"slot3_hex": "7fffffff",
+"slot4": -55958
+},
+{
+"t": 1797508704.1,
+"soc": 90.0,
+"rem_ah": 178.29,
+"current_a": -9.44,
+"voltage_v": 13.218,
+"slot3_hex": "7fffffff",
+"slot4": -55957
+},
+{
+"t": 1797508705.54,
+"soc": 90.0,
+"rem_ah": 178.29,
+"current_a": -9.16,
+"voltage_v": 13.211,
+"slot3_hex": "7fffffff",
+"slot4": -56069
+},
+{
+"t": 1797508706.77,
+"soc": 90.0,
+"rem_ah": 178.29,
+"current_a": -8.94,
+"voltage_v": 13.215,
+"slot3_hex": "7fffffff",
+"slot4": -56067
+},
+{
+"t": 1797508707.99,
+"soc": 90.0,
+"rem_ah": 178.28,
+"current_a": -9.16,
+"voltage_v": 13.206,
+"slot3_hex": "7fffffff",
+"slot4": -56067
+},
+{
+"t": 1797508709.23,
+"soc": 90.0,
+"rem_ah": 178.28,
+"current_a": -9.3,
+"voltage_v": 13.214,
+"slot3_hex": "7fffffff",
+"slot4": -56065
+},
+{
+"t": 1797508710.45,
+"soc": 90.0,
+"rem_ah": 178.28,
+"current_a": -9.5,
+"voltage_v": 13.21,
+"slot3_hex": "7fffffff",
+"slot4": -55919
+},
+{
+"t": 1797508711.68,
+"soc": 90.0,
+"rem_ah": 178.27,
+"current_a": -9.7,
+"voltage_v": 13.218,
+"slot3_hex": "7fffffff",
+"slot4": -55918
+},
+{
+"t": 1797508712.91,
+"soc": 90.0,
+"rem_ah": 178.27,
+"current_a": -9.25,
+"voltage_v": 13.216,
+"slot3_hex": "7fffffff",
+"slot4": -55917
+},
+{
+"t": 1797508714.14,
+"soc": 90.0,
+"rem_ah": 178.27,
+"current_a": -8.92,
+"voltage_v": 13.212,
+"slot3_hex": "7fffffff",
+"slot4": -55915
+},
+{
+"t": 1797508715.37,
+"soc": 90.0,
+"rem_ah": 178.26,
+"current_a": -8.26,
+"voltage_v": 13.211,
+"slot3_hex": "7fffffff",
+"slot4": -55914
+},
+{
+"t": 1797508716.6,
+"soc": 90.0,
+"rem_ah": 178.26,
+"current_a": -9.2,
+"voltage_v": 13.215,
+"slot3_hex": "7fffffff",
+"slot4": -55900
+},
+{
+"t": 1797508717.83,
+"soc": 90.0,
+"rem_ah": 178.26,
+"current_a": -9.66,
+"voltage_v": 13.207,
+"slot3_hex": "7fffffff",
+"slot4": -55899
+},
+{
+"t": 1797508719.06,
+"soc": 90.0,
+"rem_ah": 178.25,
+"current_a": -9.22,
+"voltage_v": 13.218,
+"slot3_hex": "7fffffff",
+"slot4": -55897
+},
+{
+"t": 1797508720.29,
+"soc": 90.0,
+"rem_ah": 178.25,
+"current_a": -9.24,
+"voltage_v": 13.21,
+"slot3_hex": "7fffffff",
+"slot4": -55896
+},
+{
+"t": 1797508721.51,
+"soc": 90.0,
+"rem_ah": 178.25,
+"current_a": -9.37,
+"voltage_v": 13.223,
+"slot3_hex": "7fffffff",
+"slot4": -55895
+},
+{
+"t": 1797508722.74,
+"soc": 90.0,
+"rem_ah": 178.25,
+"current_a": -8.41,
+"voltage_v": 13.221,
+"slot3_hex": "7fffffff",
+"slot4": -55882
+},
+{
+"t": 1797508723.98,
+"soc": 90.0,
+"rem_ah": 178.24,
+"current_a": -8.18,
+"voltage_v": 13.224,
+"slot3_hex": "7fffffff",
+"slot4": -55881
+},
+{
+"t": 1797508725.21,
+"soc": 90.0,
+"rem_ah": 178.24,
+"current_a": -8.99,
+"voltage_v": 13.221,
+"slot3_hex": "7fffffff",
+"slot4": -55879
+},
+{
+"t": 1797508726.44,
+"soc": 90.0,
+"rem_ah": 178.24,
+"current_a": -8.07,
+"voltage_v": 13.226,
+"slot3_hex": "7fffffff",
+"slot4": -55878
+},
+{
+"t": 1797508727.66,
+"soc": 90.0,
+"rem_ah": 178.23,
+"current_a": -8.19,
+"voltage_v": 13.224,
+"slot3_hex": "7fffffff",
+"slot4": -55877
+},
+{
+"t": 1797508728.88,
+"soc": 90.0,
+"rem_ah": 178.23,
+"current_a": -9.36,
+"voltage_v": 13.211,
+"slot3_hex": "7fffffff",
+"slot4": -55989
+},
+{
+"t": 1797508730.11,
+"soc": 90.0,
+"rem_ah": 178.23,
+"current_a": -8.35,
+"voltage_v": 13.226,
+"slot3_hex": "7fffffff",
+"slot4": -55987
+},
+{
+"t": 1797508731.34,
+"soc": 90.0,
+"rem_ah": 178.22,
+"current_a": -8.81,
+"voltage_v": 13.218,
+"slot3_hex": "7fffffff",
+"slot4": -55986
+},
+{
+"t": 1797508732.57,
+"soc": 90.0,
+"rem_ah": 178.22,
+"current_a": -8.51,
+"voltage_v": 13.213,
+"slot3_hex": "7fffffff",
+"slot4": -55985
+},
+{
+"t": 1797508733.8,
+"soc": 90.0,
+"rem_ah": 178.22,
+"current_a": -9.54,
+"voltage_v": 13.222,
+"slot3_hex": "7fffffff",
+"slot4": -55984
+},
+{
+"t": 1797508735.03,
+"soc": 90.0,
+"rem_ah": 178.22,
+"current_a": -7.99,
+"voltage_v": 13.214,
+"slot3_hex": "7fffffff",
+"slot4": -55970
+},
+{
+"t": 1797508736.16,
+"soc": 90.0,
+"rem_ah": 178.21,
+"current_a": -7.92,
+"voltage_v": 13.214,
+"slot3_hex": "7fffffff",
+"slot4": -55969
+},
+{
+"t": 1797508737.39,
+"soc": 90.0,
+"rem_ah": 178.21,
+"current_a": -9.77,
+"voltage_v": 13.226,
+"slot3_hex": "7fffffff",
+"slot4": -55967
+},
+{
+"t": 1797508738.62,
+"soc": 90.0,
+"rem_ah": 178.21,
+"current_a": -9.36,
+"voltage_v": 13.21,
+"slot3_hex": "7fffffff",
+"slot4": -55967
+},
+{
+"t": 1797508739.84,
+"soc": 90.0,
+"rem_ah": 178.2,
+"current_a": -8.38,
+"voltage_v": 13.211,
+"slot3_hex": "7fffffff",
+"slot4": -55965
+},
+{
+"t": 1797508741.07,
+"soc": 90.0,
+"rem_ah": 178.2,
+"current_a": -8.68,
+"voltage_v": 13.224,
+"slot3_hex": "7fffffff",
+"slot4": -56078
+},
+{
+"t": 1797508742.31,
+"soc": 90.0,
+"rem_ah": 178.2,
+"current_a": -8.53,
+"voltage_v": 13.216,
+"slot3_hex": "7fffffff",
+"slot4": -56076
+},
+{
+"t": 1797508743.53,
+"soc": 90.0,
+"rem_ah": 178.2,
+"current_a": -8.93,
+"voltage_v": 13.215,
+"slot3_hex": "7fffffff",
+"slot4": -56075
+},
+{
+"t": 1797508744.76,
+"soc": 90.0,
+"rem_ah": 178.19,
+"current_a": -8.73,
+"voltage_v": 13.215,
+"slot3_hex": "7fffffff",
+"slot4": -56074
+},
+{
+"t": 1797508745.99,
+"soc": 90.0,
+"rem_ah": 178.19,
+"current_a": -9.39,
+"voltage_v": 13.217,
+"slot3_hex": "7fffffff",
+"slot4": -56073
+},
+{
+"t": 1797508747.23,
+"soc": 90.0,
+"rem_ah": 178.19,
+"current_a": -9.44,
+"voltage_v": 13.206,
+"slot3_hex": "7fffffff",
+"slot4": -56052
+},
+{
+"t": 1797508748.45,
+"soc": 90.0,
+"rem_ah": 178.18,
+"current_a": -9.14,
+"voltage_v": 13.215,
+"slot3_hex": "7fffffff",
+"slot4": -56051
+},
+{
+"t": 1797508749.67,
+"soc": 90.0,
+"rem_ah": 178.18,
+"current_a": -9.51,
+"voltage_v": 13.212,
+"slot3_hex": "7fffffff",
+"slot4": -56050
+},
+{
+"t": 1797508750.9,
+"soc": 90.0,
+"rem_ah": 178.18,
+"current_a": -8.96,
+"voltage_v": 13.214,
+"slot3_hex": "7fffffff",
+"slot4": -56049
+},
+{
+"t": 1797508752.15,
+"soc": 90.0,
+"rem_ah": 178.17,
+"current_a": -9.37,
+"voltage_v": 13.207,
+"slot3_hex": "7fffffff",
+"slot4": -56028
+},
+{
+"t": 1797508753.36,
+"soc": 90.0,
+"rem_ah": 178.17,
+"current_a": -8.22,
+"voltage_v": 13.223,
+"slot3_hex": "7fffffff",
+"slot4": -56027
+},
+{
+"t": 1797508754.59,
+"soc": 90.0,
+"rem_ah": 178.17,
+"current_a": -8.2,
+"voltage_v": 13.225,
+"slot3_hex": "7fffffff",
+"slot4": -56026
+},
+{
+"t": 1797508755.82,
+"soc": 90.0,
+"rem_ah": 178.17,
+"current_a": -8.34,
+"voltage_v": 13.224,
+"slot3_hex": "7fffffff",
+"slot4": -56025
+},
+{
+"t": 1797508757.05,
+"soc": 90.0,
+"rem_ah": 178.16,
+"current_a": -8.45,
+"voltage_v": 13.222,
+"slot3_hex": "7fffffff",
+"slot4": -56024
+},
+{
+"t": 1797508758.29,
+"soc": 90.0,
+"rem_ah": 178.16,
+"current_a": -8.9,
+"voltage_v": 13.215,
+"slot3_hex": "7fffffff",
+"slot4": -56129
+},
+{
+"t": 1797508759.5,
+"soc": 90.0,
+"rem_ah": 178.16,
+"current_a": -8.2,
+"voltage_v": 13.222,
+"slot3_hex": "7fffffff",
+"slot4": -56129
+},
+{
+"t": 1797508760.73,
+"soc": 90.0,
+"rem_ah": 178.15,
+"current_a": -8.44,
+"voltage_v": 13.227,
+"slot3_hex": "7fffffff",
+"slot4": -56128
+},
+{
+"t": 1797508761.96,
+"soc": 90.0,
+"rem_ah": 178.15,
+"current_a": -8.34,
+"voltage_v": 13.225,
+"slot3_hex": "7fffffff",
+"slot4": -56127
+},
+{
+"t": 1797508763.19,
+"soc": 90.0,
+"rem_ah": 178.15,
+"current_a": -8.52,
+"voltage_v": 13.221,
+"slot3_hex": "7fffffff",
+"slot4": -56125
+},
+{
+"t": 1797508764.42,
+"soc": 89.9,
+"rem_ah": 178.14,
+"current_a": -8.28,
+"voltage_v": 13.233,
+"slot3_hex": "7fffffff",
+"slot4": -56231
+}
+]
+}

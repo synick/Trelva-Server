@@ -1,0 +1,9 @@
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-dotenv>=1.0.1
+pydantic>=2.7.0
+
+httpx>=0.27              # UMR router feed switching
+zeroconf>=0.132           # Bonjour announcement, so apps find the server
+aiomqtt>=2.3             # cloud uplink (MQTT over TLS)
+cryptography>=43         # cloud uplink: key and certificate request

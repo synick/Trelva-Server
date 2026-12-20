@@ -1,0 +1,65 @@
+# ── Secrets and local settings ────────────────────────────────────────────
+# .env holds your Pico's address and any local settings. Only the example
+# file is committed.
+.env
+.env.*
+!.env.example
+*.env
+docker-compose.override.yml
+compose.override.yml
+
+# Keys, certificates and credentials of any kind
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.kdbx
+secrets/
+credentials*
+*.secret
+
+# ── Raw Pico captures ─────────────────────────────────────────────────────
+# Raw captures contain the Pico's Wi-Fi name and password, its serial number
+# and your network addresses. Scrub them before adding one to
+# tests/fixtures/ (see README).
+captures/
+*.capture.json
+*.pcap
+*.pcapng
+*.cap
+firmware/
+*.bin
+*.hex
+*.apk
+*.ipa
+
+# ── Runtime data ──────────────────────────────────────────────────────────
+# History, alarm rules and setup recorded from your Pico.
+data/
+data-*/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+alarms.json
+*.log
+
+# ── Python, tools and editors ─────────────────────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+.claude/
+.vscode/
+.idea/
+.DS_Store
+

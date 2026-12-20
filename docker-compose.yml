@@ -1,0 +1,34 @@
+# Runs on any Linux box on the same network as the Pico (e.g. a Raspberry Pi):
+#   cp .env.example .env    # optional: set PICO_IP
+#   docker compose up -d
+#   open http://<host>:8080
+#
+# The image is built from this repository and published on every change.
+# deploy/update.sh pulls a newer one and restarts; deploy/install-auto-update.sh
+# does that every hour.
+#
+# network_mode: host is required: the Pico sends its readings as UDP
+# broadcasts on port 43210, which a bridged container never receives.
+# On Docker Desktop (Mac/Windows) host networking does not reach the real
+# LAN, so use replay mode there, or run natively with `python main.py`.
+# On Windows 11, Docker Engine in WSL2 with mirrored networking does work:
+# see deploy/windows/ and the README.
+services:
+  pico-dash:
+    image: ${TRELVA_IMAGE:-ghcr.io/synick/trelva-server:latest}
+    container_name: pico-dash
+    network_mode: host
+    env_file:
+      - path: .env
+        required: false      # without it: first Pico heard, port 8080
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - pico-data:/data      # history.db, alarms.json, settings
+    restart: unless-stopped
+
+volumes:
+  pico-data:
+    # To keep using a volume from an earlier install, set its name in .env,
+    # e.g. TRELVA_DATA_VOLUME=pico-dashboard_pico-data (see `docker volume ls`).
+    name: ${TRELVA_DATA_VOLUME:-pico-data}

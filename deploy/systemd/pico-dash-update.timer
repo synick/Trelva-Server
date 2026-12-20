@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for a new dashboard image every hour
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=5m
+# Catch up after the machine was off.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
