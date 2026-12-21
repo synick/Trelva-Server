@@ -71,6 +71,12 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = Path(os.getenv("DATA_DIR", BASE_DIR / "data"))
 WS_PUSH_INTERVAL = float(os.getenv("WS_PUSH_INTERVAL", "1.0"))
 APP_VERSION = os.getenv("APP_VERSION", "dev")
+# Compatibility with the Trelva app, which compares these with its own and
+# warns when they don't fit. Raise API_LEVEL when the server adds or changes
+# something the app uses; raise APP_MIN when it stops serving something an
+# older app needs (that app then asks to be updated).
+API_LEVEL = 1
+APP_MIN = 1
 PORT = int(os.getenv("PORT", "8080"))
 # Announce the server over Bonjour so apps on the network find it on their own.
 MDNS_ADVERTISE = os.getenv("MDNS_ADVERTISE", "true").lower() not in ("0", "false", "no")
@@ -117,6 +123,7 @@ CLOUD_STATE_POLL_S = 60
 def _cloud_state_now() -> dict[str, Any] | None:
     from dataclasses import asdict
     state = dict(_cloud_state or {})
+    state["controller"] = {"version": APP_VERSION, "api": API_LEVEL, "app_min": APP_MIN}
     state["alarms"] = alarms_state([asdict(r) for r in alarms.rules], _payload().get("alarms", []),
                                    _payload().get("snoozed_alarms", []))
     return state
@@ -177,6 +184,8 @@ async def _tick_loop() -> None:
                 dropouts.observe(now, snap, metrics)
                 dropouts.pico_info(now, pico.discovered_at, _pico_info())
             snap["version"] = APP_VERSION
+            snap["api"] = API_LEVEL
+            snap["app_min"] = APP_MIN
             _latest = snap
         except Exception:  # keep the loop alive whatever one tick does
             log.exception("tick failed")
@@ -258,7 +267,7 @@ async def index():
 async def api_health():
     # "service" lets apps recognise this server when they scan.
     return {"ok": True, "service": "trelva-server", "online": pico.online, "mode": "replay" if pico.replay_file else "live",
-            "version": APP_VERSION}
+            "version": APP_VERSION, "api": API_LEVEL, "app_min": APP_MIN}
 
 
 @app.get("/api/stats")

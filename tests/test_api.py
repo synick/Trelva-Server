@@ -27,7 +27,7 @@ def client(tmp_path_factory):
 def test_health(client):
     body = client.get("/api/health").json()
     assert body == {"ok": True, "service": "trelva-server", "online": True,
-                    "mode": "replay", "version": "dev"}
+                    "mode": "replay", "version": "dev", "api": 1, "app_min": 1}
 
 
 def test_stats_has_every_screen(client):
