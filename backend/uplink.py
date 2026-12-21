@@ -12,6 +12,8 @@ that has remote access:
 Then it holds an MQTT/TLS connection with that certificate (topics and
 messages below): one reading a minute,
 every second while someone is watching (the cloud sends {"live_s": N}),
+an alarm snoozed or dismissed from the app (the cloud sends
+{"alarm": {"id": RULE, "action": "snooze"|"dismiss", "minutes": M}}),
 and readings queued while offline are sent as a batch on reconnect. Its
 sensor manifest (which devices it has, and their values' units and labels)
 is published retained on d/DEVICE/manifest on connect and whenever it changes,
@@ -60,6 +62,28 @@ def live_until_from(cmd: bytes, now: float) -> float | None:
     if not isinstance(n, (int, float)) or isinstance(n, bool) or n < 0:
         return None
     return now + min(float(n), MAX_LIVE_S)
+
+
+MAX_SNOOZE_MIN = 24 * 60
+ALARM_ID_MAX = 64
+
+
+def alarm_from(cmd: bytes) -> tuple[str, str, float] | None:
+    """{"alarm": {"id", "action", "minutes"}} -> (rule id, "snooze"|"dismiss", minutes), else None."""
+    try:
+        a = json.loads(cmd).get("alarm")
+    except (ValueError, AttributeError, UnicodeDecodeError):
+        return None
+    if not isinstance(a, dict):
+        return None
+    rid, action = a.get("id"), a.get("action")
+    if not isinstance(rid, str) or not 0 < len(rid) <= ALARM_ID_MAX or action not in ("snooze", "dismiss"):
+        return None
+    minutes = a.get("minutes", 5)
+    if action == "snooze":
+        if not isinstance(minutes, (int, float)) or isinstance(minutes, bool) or not 0 < minutes <= MAX_SNOOZE_MIN:
+            return None
+    return rid, action, float(minutes) if action == "snooze" else 0.0
 
 
 def record(metrics: dict[str, Any], now: float) -> dict[str, Any] | None:
@@ -130,7 +154,9 @@ class PairError(Exception):
 class Uplink:
     def __init__(self, data_dir: Path, metrics: Callable[[], dict[str, Any]], cloud_url: str = "",
                  manifest: Callable[[], list[dict[str, Any]]] | None = None,
-                 state: Callable[[], dict[str, Any] | None] | None = None):
+                 state: Callable[[], dict[str, Any] | None] | None = None,
+                 on_alarm: Callable[[str, str, float], None] | None = None):
+        self.on_alarm = on_alarm
         self.dir = data_dir / "cloud"
         self.metrics = metrics
         self.manifest = manifest
@@ -306,6 +332,14 @@ class Uplink:
 
     async def _listen(self, client: aiomqtt.Client) -> None:
         async for msg in client.messages:
-            until = live_until_from(bytes(msg.payload), time.time())
+            raw = bytes(msg.payload)
+            until = live_until_from(raw, time.time())
             if until is not None:
                 self.live_until = until
+            alarm = alarm_from(raw)
+            if alarm and self.on_alarm:
+                try:
+                    self.on_alarm(*alarm)
+                    log.info("alarm %s: %s from the cloud", alarm[0], alarm[1])
+                except Exception:
+                    log.exception("alarm command failed")

@@ -134,8 +134,16 @@ async def _cloud_state_loop() -> None:
         await asyncio.sleep(CLOUD_STATE_POLL_S)
 
 
+def _cloud_alarm(rule_id: str, action: str, minutes: float) -> None:
+    """Snooze or dismiss from the app, through the Cloud Hub (same as the local API)."""
+    if action == "snooze":
+        alarms.snooze(rule_id, minutes)
+    else:
+        alarms.dismiss(rule_id)
+
+
 uplink = Uplink(DATA_DIR, _cloud_metrics, cloud_url=CLOUD_URL, manifest=_cloud_manifest,
-                state=_cloud_state_now)
+                state=_cloud_state_now, on_alarm=_cloud_alarm)
 
 _latest: dict[str, Any] = {}
 _ws_clients: set[WebSocket] = set()
