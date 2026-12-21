@@ -67,3 +67,20 @@ def test_history_averages_and_buckets(tmp_path):
     asyncio.run(h.maybe_flush())
     pts = asyncio.run(h.query("battery.1.soc_pct", hours=1))
     assert len(pts) == 1 and pts[0][1] == 15.0
+
+
+def test_snoozed_alarms_are_listed_apart_until_they_ring_again(tmp_path):
+    e = engine(tmp_path)
+    e.evaluate(metric(10), now=1000)
+    e.evaluate(metric(10), now=1031)
+    e.snooze("low", 5)
+    now = e._state["low"].snoozed_until - 60          # a minute before the snooze ends
+    assert e.active(metric(10), now=now) == []
+    [s] = e.snoozed(metric(10), now=now)
+    assert s["id"] == "low" and s["value"] == 10 and s["snoozed_until"] == now + 60
+    later = now + 61
+    assert e.snoozed(metric(10), now=later) == []      # it's back with the others
+    assert [a["id"] for a in e.active(metric(10), now=later)] == ["low"]
+    e.snooze("low", 5)
+    e.dismiss("low")
+    assert e.snoozed(metric(10)) == [] and e.active(metric(10)) == []   # dismissed: neither

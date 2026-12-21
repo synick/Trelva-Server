@@ -121,13 +121,15 @@ ALARM_RULE_FIELDS = ("id", "metric", "condition", "value", "label", "delay_s", "
 ACTIVE_ALARM_FIELDS = ("id", "label", "metric", "condition", "limit", "unit", "since", "silent")
 
 
-def alarms_state(rules: list[dict[str, Any]], active: list[dict[str, Any]]) -> dict[str, Any]:
-    """Alarm rules and the alarms going off, for the cloud (read only).
+def alarms_state(rules: list[dict[str, Any]], active: list[dict[str, Any]],
+                 snoozed: list[dict[str, Any]] = ()) -> dict[str, Any]:
+    """Alarm rules, the alarms going off and the snoozed ones, for the cloud.
 
-    Active alarms leave out their live value, so this only changes when an
-    alarm starts or stops or a rule changes; the reading itself is in /up."""
+    Alarms leave out their live value, so this only changes when an alarm
+    starts, stops or is snoozed, or a rule changes; the reading itself is in /up."""
     return {"rules": [{k: r.get(k) for k in ALARM_RULE_FIELDS} for r in rules],
-            "active": [{k: a.get(k) for k in ACTIVE_ALARM_FIELDS} for a in active]}
+            "active": [{k: a.get(k) for k in ACTIVE_ALARM_FIELDS} for a in active],
+            "snoozed": [{k: a.get(k) for k in ACTIVE_ALARM_FIELDS + ("snoozed_until",)} for a in snoozed]}
 
 
 def state_message(state: dict[str, Any] | None) -> bytes | None:

@@ -125,6 +125,23 @@ class AlarmEngine:
                         "since": st.active_since, "silent": rule.silent})
         return out
 
+    def snoozed(self, metrics: dict[str, dict], now: float | None = None) -> list[dict[str, Any]]:
+        """Alarms going off but snoozed: shown apart, so they can be snoozed
+        longer or dismissed. Each says until when."""
+        now = time.time() if now is None else now
+        out = []
+        for rule in self.rules:
+            st = self._state.get(rule.id)
+            if not st or st.active_since is None or st.dismissed or st.snoozed_until <= now:
+                continue
+            m = metrics.get(rule.metric, {})
+            out.append({"id": rule.id, "label": rule.label or rule.metric,
+                        "metric": rule.metric, "condition": rule.condition,
+                        "limit": rule.value, "value": m.get("value"), "unit": m.get("unit", ""),
+                        "since": st.active_since, "silent": rule.silent,
+                        "snoozed_until": st.snoozed_until})
+        return out
+
     def snooze(self, rule_id: str, minutes: float) -> None:
         self._state.setdefault(rule_id, _RuleState()).snoozed_until = time.time() + minutes * 60
 

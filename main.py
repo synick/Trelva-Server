@@ -8,7 +8,7 @@ Endpoints:
   GET  /api/devices               device list learned from the Pico
   GET  /api/metrics               every numeric reading, flattened
   GET  /api/history?key=&hours=   averaged history for one metric
-  GET  /api/alarms                alarm rules + active alarms
+  GET  /api/alarms                alarm rules + active and snoozed alarms
   PUT  /api/alarms                replace alarm rules
   POST /api/alarms/{id}/snooze    ?minutes=5|30
   POST /api/alarms/{id}/dismiss
@@ -117,7 +117,8 @@ CLOUD_STATE_POLL_S = 60
 def _cloud_state_now() -> dict[str, Any] | None:
     from dataclasses import asdict
     state = dict(_cloud_state or {})
-    state["alarms"] = alarms_state([asdict(r) for r in alarms.rules], _payload().get("alarms", []))
+    state["alarms"] = alarms_state([asdict(r) for r in alarms.rules], _payload().get("alarms", []),
+                                   _payload().get("snoozed_alarms", []))
     return state
 
 
@@ -170,6 +171,7 @@ async def _tick_loop() -> None:
                 history.add({k: v for k, v in metrics.items() if k.startswith("bms.")})
             await history.maybe_flush()
             snap["alarms"] = alarms.active(metrics)
+            snap["snoozed_alarms"] = alarms.snoozed(metrics)
             if not pico.replay_file:
                 now = time.time()
                 dropouts.observe(now, snap, metrics)
@@ -299,7 +301,8 @@ async def api_history(key: str, hours: float = Query(24, gt=0, le=24 * 30),
 @app.get("/api/alarms")
 async def api_alarms():
     from dataclasses import asdict
-    return {"rules": [asdict(r) for r in alarms.rules], "active": _payload().get("alarms", [])}
+    return {"rules": [asdict(r) for r in alarms.rules], "active": _payload().get("alarms", []),
+            "snoozed": _payload().get("snoozed_alarms", [])}
 
 
 class AlarmRules(BaseModel):
