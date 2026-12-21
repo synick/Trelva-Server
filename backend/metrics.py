@@ -34,6 +34,9 @@ LIVE_FIELDS: dict[str, dict[str, tuple[str, str]]] = {
     "tanks": {"capacity_l": ("Capacity", "L")},
     "currents": {"power_w": ("Power", "W")},
 }
+# Fixed text details sent in the manifest (the hub stores no text readings).
+INFO_FIELDS: dict[str, tuple[str, ...]] = {"batteries": ("chemistry",)}
+
 BMS_LIVE_FIELDS: dict[str, tuple[str, str]] = {
     "remaining_ah": ("remaining (BMS)", "Ah"), "power_w": ("power (BMS)", "W"),
     "cycles": ("cycles", ""), "rated_ah": ("rated capacity", "Ah"),
@@ -111,8 +114,13 @@ def manifest(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
         for dev in snapshot.get(group, []):
             if isinstance(dev, dict) and dev.get("key"):
                 every = {**fields, **LIVE_FIELDS.get(group, {})}
-                out.append({"id": dev["key"], "type": GROUP_TYPES[group], "label": str(dev.get("name") or dev["key"]),
-                            "values": {f: {"unit": u, "label": l} for f, (l, u) in every.items()}})
+                entry = {"id": dev["key"], "type": GROUP_TYPES[group], "label": str(dev.get("name") or dev["key"]),
+                         "values": {f: {"unit": u, "label": l} for f, (l, u) in every.items()}}
+                info = {f: dev[f].strip() for f in INFO_FIELDS.get(group, ())
+                        if isinstance(dev.get(f), str) and dev[f].strip()}
+                if info:
+                    entry["info"] = info
+                out.append(entry)
     for b in snapshot.get("bms", []):
         if isinstance(b, dict) and b.get("key"):
             vals = {f: {"unit": u, "label": l} for f, (l, u) in {**BMS_FIELDS, **BMS_LIVE_FIELDS}.items()}
