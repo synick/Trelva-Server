@@ -5,7 +5,7 @@
 #   bash deploy/update.sh --force    # restart even if the image is the same
 #
 # Run in the folder with docker-compose.yml. Your .env and the data volume are
-# kept. The auto-update timer (deploy/install-auto-update.sh) runs this hourly.
+# kept. The auto-update timer (deploy/install-auto-update.sh) runs this every 10 minutes.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

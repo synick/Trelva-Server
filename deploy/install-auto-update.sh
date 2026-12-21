@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Install a systemd timer that runs deploy/update.sh every hour.
+# Install a systemd timer that runs deploy/update.sh every 10 minutes.
 # Needs systemd (a Raspberry Pi, or WSL after setup-wsl.sh).
 #
-#   bash deploy/install-auto-update.sh           # hourly
+#   bash deploy/install-auto-update.sh           # every 10 minutes
 #   bash deploy/install-auto-update.sh --remove  # uninstall
 set -euo pipefail
 

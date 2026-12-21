@@ -5,7 +5,7 @@
 #
 # The image is built from this repository and published on every change.
 # deploy/update.sh pulls a newer one and restarts; deploy/install-auto-update.sh
-# does that every hour.
+# does that every 10 minutes.
 #
 # network_mode: host is required: the Pico sends its readings as UDP
 # broadcasts on port 43210, which a bridged container never receives.

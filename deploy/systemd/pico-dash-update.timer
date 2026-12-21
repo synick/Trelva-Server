@@ -1,9 +1,13 @@
 [Unit]
-Description=Check for a new dashboard image every hour
+Description=Check for a new dashboard image every 10 minutes
 
 [Timer]
-OnCalendar=hourly
-RandomizedDelaySec=5m
+# TEMPORARY while Trelva is in development and updates come often: every
+# 10 minutes. Back to hourly for release: OnCalendar=hourly, RandomizedDelaySec=5m
+# (and the "every 10 minutes" wording in install-auto-update.sh, update.sh,
+# docker-compose.yml and README.md).
+OnCalendar=*:0/10
+RandomizedDelaySec=1m
 # Catch up after the machine was off.
 Persistent=true
 

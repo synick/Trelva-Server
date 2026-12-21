@@ -300,12 +300,12 @@ The image is built from this repository on every change and published as
 
 ```bash
 bash deploy/update.sh                # pull the latest image, restart if it changed
-bash deploy/install-auto-update.sh   # or: check every hour
+bash deploy/install-auto-update.sh   # or: check every 10 minutes
 ```
 
 Your `.env`, history, alarm rules and settings are kept. `update.sh` waits for
 the new version to answer before it says it's done. The System screen shows
-the version that's running. The hourly check's log:
+the version that's running. The automatic check's log:
 `journalctl -u pico-dash-update`.
 
 To build the image yourself instead: `docker build -t ghcr.io/synick/trelva-server:latest .`
@@ -533,7 +533,7 @@ commands/network.py         UMR internet feed switching (ubus JSON-RPC, mock)
 frontend/templates/dashboard.html  the whole UI, no build step, no CDN
 tools/discover_pico.py      command-line discovery and decode
 deploy/update.sh            pull the latest image and restart if it changed
-deploy/install-auto-update.sh  hourly update timer (systemd)
+deploy/install-auto-update.sh  update timer, every 10 minutes (systemd)
 deploy/windows/             Windows 11 setup: WSL2 + Docker Engine
 deploy/windows/bms-bridge/  Windows Bluetooth bridge for the battery's own BMS
 backend/bms.py              battery BMS frames (Topband / Enerdrive B-TEC)
