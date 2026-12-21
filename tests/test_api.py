@@ -103,8 +103,8 @@ def test_setup_flow_in_replay_mode(client):
     assert s["complete"] is False and s["mode"] == "replay" and s["ip_source"] == "replay"
     assert "batteries" in s["screens"]
     # Replay has no Pico to find or test.
-    assert client.post("/api/setup/test", json={"ip": "192.168.1.50"}).status_code == 409
-    assert client.post("/api/setup/pico", json={"ip": "192.168.1.50"}).status_code == 409
+    assert client.post("/api/setup/test", json={"ip": "192.0.2.10"}).status_code == 409
+    assert client.post("/api/setup/pico", json={"ip": "192.0.2.10"}).status_code == 409
     # Screen checks are recorded and survive in settings.json.
     assert client.post("/api/setup/check", json={"screen": "batteries", "ok": True}).status_code == 200
     assert client.post("/api/setup/check", json={"screen": "tanks", "ok": False}).status_code == 200
@@ -215,6 +215,43 @@ def test_cloud_uplink_is_off_until_paired(client):
     # What it would send: plain numbers from the live snapshot.
     m = main._cloud_metrics()
     assert any(k.startswith("battery") for k in m) and all(isinstance(v, float) for v in m.values())
-    r = client.post("/api/cloud/pair", json={"code": "ABCD-EFGH"})
+    # A request can't point the van at another hub (one an attacker runs).
+    r = client.post("/api/cloud/pair", json={"code": "ABCD-EFGH", "cloud_url": "https://hub.evil.example"})
     assert r.status_code == 400 and "CLOUD_URL" in r.json()["detail"]
+    assert client.get("/api/cloud").json()["paired"] is False
     assert client.post("/api/cloud/forget").json() == {"ok": True}
+
+
+def test_web_pages_elsewhere_cant_use_the_local_api(client):
+    # DNS rebinding: the request arrives addressed to the attacker's own name.
+    assert client.get("/api/stats", headers={"Host": "evil.example"}).status_code == 403
+    assert client.post("/api/cloud/forget", headers={"Host": "evil.example"}).status_code == 403
+    # A cross-site page can't make changes or open the live feed...
+    assert client.post("/api/setup/restart", headers={"Origin": "http://evil.example"}).status_code == 403
+    assert client.post("/api/cloud/forget", headers={"Origin": "null"}).status_code == 403
+    from starlette.websockets import WebSocketDisconnect
+    with pytest.raises(WebSocketDisconnect):
+        with client.websocket_connect("/ws", headers={"Origin": "http://evil.example"}) as ws:
+            ws.receive_json()
+    # ...but reading from a local page, the dashboard itself, the app and scripts all work.
+    assert client.get("/api/stats", headers={"Origin": "http://evil.example"}).status_code == 200
+    for host in ("192.0.2.10:8080", "localhost:18080", "[::1]:8080", "trelva.local", "vanpc"):
+        assert client.get("/api/health", headers={"Host": host}).status_code == 200, host
+    r = client.post("/api/cloud/forget", headers={"Host": "trelva.local:8080", "Origin": "http://trelva.local:8080"})
+    assert r.status_code == 200
+    with client.websocket_connect("/ws", headers={"Origin": "http://192.0.2.10:8080"}) as ws:
+        assert "batteries" in ws.receive_json()
+
+
+def test_alarm_rules_are_checked(client):
+    good = client.get("/api/alarms").json()["rules"]
+    bad_value = [{**good[0], "value": "oops"}]
+    r = client.put("/api/alarms", json={"rules": bad_value})
+    assert r.status_code == 400 and "value" in r.json()["detail"]
+    too_long = [{**good[0], "label": "x" * 5000}]
+    assert client.put("/api/alarms", json={"rules": too_long}).status_code == 400
+    many = [{**good[0], "id": f"r{i}"} for i in range(201)]
+    assert client.put("/api/alarms", json={"rules": many}).status_code in (400, 422)
+    assert client.get("/api/alarms").json()["rules"] == good      # nothing changed
+    r = client.put("/api/alarms", json={"rules": [{**g, "extra": 1} for g in good]})
+    assert r.status_code == 200                                    # extra fields are ignored

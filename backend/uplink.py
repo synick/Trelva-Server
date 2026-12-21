@@ -149,6 +149,16 @@ def make_key_and_csr() -> tuple[bytes, bytes]:
     return key_pem, csr.public_bytes(serialization.Encoding.PEM)
 
 
+# The Cloud Hub a Controller pairs with when CLOUD_URL isn't set. A pairing
+# request can't name another one: anyone on the van's Wi-Fi could send it, and
+# point the van at a hub they run. To use another hub (testing), set CLOUD_URL.
+DEFAULT_CLOUD_URL = ""
+
+
+def _same_hub(a: str, b: str) -> bool:
+    return a.strip().rstrip("/").lower() == b.strip().rstrip("/").lower()
+
+
 class PairError(Exception):
     pass
 
@@ -182,9 +192,12 @@ class Uplink:
             return None
 
     async def pair(self, code: str, name: str = "", cloud_url: str = "") -> dict[str, Any]:
-        url = (self.cloud_url or cloud_url).rstrip("/")
+        url = self.cloud_url or DEFAULT_CLOUD_URL
         if not url:
             raise PairError("no cloud address: set CLOUD_URL")
+        if cloud_url.strip() and not _same_hub(cloud_url, url):
+            raise PairError(f"this Controller pairs only with {url}; "
+                            "to use another hub, set CLOUD_URL on the Controller")
         key_pem, csr_pem = make_key_and_csr()
         try:
             async with httpx.AsyncClient(timeout=20) as c:

@@ -48,13 +48,14 @@ load_dotenv()
 import uvicorn
 from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from backend.alarms import AlarmEngine
 from backend.discovery import Advertiser
 from backend.dropouts import DropoutMonitor
 from backend.bms import BmsStore, slug
 from backend.history import History
+from backend.localguard import LocalGuard
 from backend.metrics import cloud_values, flatten, manifest
 from backend.settings import CHECK_SCREENS, Settings, valid_pico_ip
 from backend.simarine import PicoClient
@@ -254,6 +255,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="pico-dash", lifespan=lifespan)
+app.add_middleware(LocalGuard)     # no web page on the internet can use the local API
 
 
 @app.get("/", include_in_schema=False)
@@ -315,7 +317,7 @@ async def api_alarms():
 
 
 class AlarmRules(BaseModel):
-    rules: list[dict[str, Any]]
+    rules: list[Any] = Field(max_length=200)     # each checked by alarms.parse_rule
 
 
 @app.put("/api/alarms")
@@ -531,7 +533,7 @@ async def api_dropouts(limit: int = Query(200, ge=1, le=5000)):
 class CloudPair(BaseModel):
     code: str
     name: str = ""
-    cloud_url: str = ""       # only used when CLOUD_URL isn't set (development)
+    cloud_url: str = ""       # the app's hub; refused unless it's the one this Controller uses
 
 
 @app.get("/api/cloud")
