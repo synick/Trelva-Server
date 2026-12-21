@@ -3,7 +3,13 @@
 # Run with host networking (see docker-compose.yml): the Pico broadcasts its
 # readings over UDP on the local network, and broadcasts don't cross Docker's
 # bridge NAT.
-FROM python:3.12-slim
+# The base is pinned to one build (Python 3.12.16 on Debian trixie, amd64 and
+# arm64), so an update only downloads the layers that changed: usually under
+# 1 MB, instead of the whole ~43 MB base each time Docker Hub rebuilds
+# python:3.12-slim. To move to a newer base (for security fixes), take the
+# digest from `docker buildx imagetools inspect python:3.12-slim` and replace
+# it here; Controllers then download the new base once.
+FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
